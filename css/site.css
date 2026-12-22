@@ -928,19 +928,26 @@ img {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* while they slide, the words are cut off by a clip-path, and by no box that
+   hides its overflow: iOS keeps of sliding words only what such a box shows
+   as they set off, so the rest of a long title would never appear. A little
+   room above and below for the ink's rough edges, as the box's own height
+   would leave none. */
+.home .works .work-title.marquee {
+  overflow: visible;
+}
 .home .works .work-title.marquee .title-clip {
+  overflow: visible;
   text-overflow: clip;
+  clip-path: inset(-6px 0);
 }
 .home .works .work-title.marquee .title-text {
   display: inline-block;
   animation: title-slide var(--slide) ease-in-out 1s infinite alternate;
   will-change: transform;
 }
-/* inked on its sliding words, rather than on the box they slide in. Inked
-   on the box, the ink would have to be drawn again at every step of the
-   slide, and iOS doesn't: it moves along the first picture, of only what was
-   in view, so the words that start out of view never appear. Inked
-   themselves, the words carry all of their ink, and nothing is drawn again. */
+/* inked on its sliding words, rather than on the box they slide in, so the
+   ink moves along with them instead of being drawn again at every step */
 .home .works .work-title.marquee {
   filter: none;
 }
