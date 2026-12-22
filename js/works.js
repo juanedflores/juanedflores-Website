@@ -62,7 +62,7 @@
   preview.className = 'index-preview';
   preview.hidden = true;
   preview.innerHTML =
-    '<span class="preview-card"><img alt="" /><span class="work-title"></span><span class="work-meta"></span></span>' +
+    '<span class="preview-card"><img alt="" /><span class="work-caption"><span class="work-title"></span><span class="work-meta"></span></span></span>' +
     '<p class="index-blurb"></p>' +
     '<span class="index-go">View work →</span>';
 
@@ -262,6 +262,7 @@
     panel.classList.remove('closing');
     toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
     pages.classList.toggle('away', on);
+    if (on) settle();
     if (on) panel.hidden = false;
     else if (was) shut();
     else panel.hidden = true;
@@ -335,10 +336,12 @@
   var count = Math.max(1, Math.ceil(items.length / PER_PAGE));
   var page = 0;
 
-  // each arrow, straight, or bent back on itself where it goes round (drawn
-  // for →; the ← one is the same, mirrored in site.css)
-  var STRAIGHT = ['M17 6H1.5M6.5 1 1.5 6l5 5', 'M1 6h15.5M11.5 1l5 5-5 5'];
-  var ROUND = 'M1 1.5h12.5a3.5 3.5 0 0 1 0 7H2.5M5.5 5.5l-3 3 3 3';
+  // each arrow, a solid triangle (set a point off the middle, so its weight
+  // sits in the middle of the box), or a block arrow bent back on itself
+  // where it goes round (drawn for →; the ← one is the same, mirrored in
+  // site.css)
+  var STRAIGHT = ['M11 .5 2 6l9 5.5z', 'M5 .5l9 5.5-9 5.5z'];
+  var ROUND = 'M4 .5H14V9H7v2L2 7.75 7 4.5v2h4.5V3H4z';
   var LABELS = [['Previous page', 'Last page'], ['Next page', 'First page']];
   function arrows() {
     Array.prototype.forEach.call(turns, function (button, side) {
@@ -362,6 +365,7 @@
     arrows();
     // the new page slides in from the side it was turned towards
     if (page !== from) {
+      settle();
       list.classList.remove('turn-next', 'turn-prev');
       void list.offsetWidth; // so turning again straight away replays the slide
       list.classList.add((by || page - from) > 0 ? 'turn-next' : 'turn-prev');
@@ -420,6 +424,18 @@
       e.stopPropagation();
     }
   }, true);
+
+  // ---- arriving
+
+  // The bar and the works fade up as the page arrives (.entering, set in the
+  // page itself so it holds from the first paint; in site.css). Over once
+  // the last of them is in, or as soon as a page is turned or the index
+  // opened, so works shown again never replay it.
+  var entering = document.querySelector('.home.entering');
+  function settle() {
+    if (entering) entering.classList.remove('entering');
+  }
+  setTimeout(settle, 1100);
 
   turn(0);
 })();

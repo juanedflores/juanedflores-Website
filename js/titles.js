@@ -14,8 +14,9 @@
   var REST = 1.6; // seconds held at the two ends, together
 
   function fit(title) {
-    var text = title.firstElementChild;
-    var over = text.getBoundingClientRect().width - title.clientWidth;
+    var clip = title.firstElementChild;
+    var text = clip.firstElementChild;
+    var over = text.getBoundingClientRect().width - clip.clientWidth;
     if (over > 1 && !still.matches) {
       title.style.setProperty('--shift', -Math.ceil(over) + 'px');
       title.style.setProperty('--slide', (over / PACE + REST).toFixed(2) + 's');
@@ -31,11 +32,15 @@
     });
   });
   Array.prototype.forEach.call(titles, function (title) {
-    // the words in a span of their own, to be measured and moved
+    // the words in a span of their own, to be measured and moved, inside one
+    // that cuts them off, beside the title's mark rather than over it
     var text = document.createElement('span');
     text.className = 'title-text';
     while (title.firstChild) text.appendChild(title.firstChild);
-    title.appendChild(text);
+    var clip = document.createElement('span');
+    clip.className = 'title-clip';
+    clip.appendChild(text);
+    title.appendChild(clip);
     watch.observe(title);
   });
   still.addEventListener('change', function () {

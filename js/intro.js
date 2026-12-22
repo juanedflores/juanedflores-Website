@@ -139,6 +139,9 @@
     var edge = intro.isConnected ? intro.getBoundingClientRect().bottom : -Infinity;
     // scrolled past and kept, it blurs
     home.classList.toggle('away', intro.isConnected && !phone.matches && edge <= 1);
+    // the line under the header, drawn once it's off the reel, and clear of
+    // it by the front tab's fill below the line (.site-nav, in site.css)
+    header.classList.toggle('unlined', edge > header.getBoundingClientRect().bottom - 4);
     // the light below its edge shows as far as the reel has gone: a twentieth
     // of the way down, a twentieth of it
     lit = intro.isConnected && !phone.matches ? Math.max(0, Math.min(1, 1 - edge / intro.offsetHeight)) : 0;

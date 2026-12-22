@@ -47,11 +47,20 @@
         <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.4" result="holes" />
         <feComposite in="rough" in2="holes" operator="in" />
       </filter>
+      <!-- the same, for the bar beside each work's caption (.work-caption in
+           site.css): with room around something so narrow for its edges -->
+      <filter id="ink-mark" x="-100%" y="-10%" width="300%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="specks" />
+        <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.4" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
     </svg>
 
     <!-- the reel, then the page: header, works and footer exactly a window
          tall. The header holds to the bottom of the reel until it arrives. -->
-    <div class="home">
+    <div class="home entering">
       <!-- the demo reel, full screen -->
       <section class="intro" aria-label="Demo reel">
         <video class="reel" autoplay muted loop playsinline poster="videos/Voltaje_720p-poster-00001.jpg" aria-label="Demo reel">
@@ -83,8 +92,10 @@
           <button class="index-toggle" type="button" aria-expanded="false" aria-controls="index-panel" hidden><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 1h.01M4.5 1H13M1 5h.01M4.5 5H13M1 9h.01M4.5 9H13" /></svg>Index</button>
           <nav class="pages" aria-label="Pages of works">
             <span class="page-at" aria-live="polite">1 / 1</span>
-            <button class="page-turn" type="button" data-turn="-1" aria-label="Previous page" disabled><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M17 6H1.5M6.5 1 1.5 6l5 5" /></svg></button>
-            <button class="page-turn" type="button" data-turn="1" aria-label="Next page" disabled><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5" /></svg></button>
+            <span class="page-turns">
+              <button class="page-turn" type="button" data-turn="-1" aria-label="Previous page" disabled><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M11 .5 2 6l9 5.5z" /></svg></button>
+              <button class="page-turn" type="button" data-turn="1" aria-label="Next page" disabled><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M5 .5l9 5.5-9 5.5z" /></svg></button>
+            </span>
           </nav>
         </div>
 
@@ -93,99 +104,127 @@
             <li data-blurb="The word missing from one of the oldest recordings of a voice, cut into two feathers and read back into sound by a scanner.">
               <a class="work" href="works/lend-me-a-feather.html">
                 <img src="images/the-air-is-a-library/feathers-card.jpg" alt="A scan of a pale feather on dark glass, the edges of its vanes cut into steps and waves" />
-                <span class="work-title">Lend me a Feather, so I can Write a Word</span>
-                <span class="work-meta">2026 · Feathers, flatbed scanner, Raspberry Pi</span>
+                <span class="work-caption">
+                  <span class="work-title">Lend me a Feather, so I can Write a Word</span>
+                  <span class="work-meta">2026 · Feathers, flatbed scanner, Raspberry Pi</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A song played on a music box made from a pack of cigarettes, for Alberto Aguilar's one magic night (on human scale) at the Chicago Cultural Center.">
               <a class="work" href="works/cigarette-song.html">
                 <img src="images/cigarette-song/pack-card.jpg" alt="Two hands holding an open pack of cigarettes under a microphone on a purple-lit stage, beside a small mixer" />
-                <span class="work-title">Cigarette Song</span>
-                <span class="work-meta">2026 · Performance, cigarette pack music box</span>
+                <span class="work-caption">
+                  <span class="work-title">Cigarette Song</span>
+                  <span class="work-meta">2026 · Performance, cigarette pack music box</span>
+                </span>
               </a>
             </li>
             <li data-blurb="Named after a church sign in San Antonio, Texas, a doorbell that holds the desperate and hopeful feeling of waiting for one person to return home.">
               <a class="work" href="works/please-come-back-home.html">
                 <img src="images/please-come-back-home/siding-card.jpg" alt="A door chime hanging from a chain against grey siding: two brass tubes under a wooden board, a striker on a bar between them" />
-                <span class="work-title">Please Come Back Home, We Miss You</span>
-                <span class="work-meta">2025 · Old door chime and door bell button</span>
+                <span class="work-caption">
+                  <span class="work-title">Please Come Back Home, We Miss You</span>
+                  <span class="work-meta">2025 · Old door chime and door bell button</span>
+                </span>
               </a>
             </li>
             <li data-blurb="An image of the artist's father's 1974 Ford, “La Chorreada,” runs back and forth and blurs while travelling; it is only clear when it stands still.">
               <a class="work" href="works/the-drippy-truck.html">
                 <img src="images/untitled-2024/hanging-card.jpg" alt="A black frame hung by two cords on a concrete wall, holding a small screen that shows a white 1974 Ford pickup" />
-                <span class="work-title">The Drippy Truck</span>
-                <span class="work-meta">2024 · Screen, digital image of 1974 Ford</span>
+                <span class="work-caption">
+                  <span class="work-title">The Drippy Truck</span>
+                  <span class="work-meta">2024 · Screen, digital image of 1974 Ford</span>
+                </span>
               </a>
             </li>
             <li data-blurb="An audiovisual performance with Juliana Castro Duperly among the statues of the International Museum of Surgical Science, built on feedback between voice, machine, and code.">
               <a class="work" href="works/dication-send.html">
                 <img loading="lazy" src="images/dication-send/room-card.jpg" alt="A dark hall with plaster statues, projections washing over the statues on both sides, two performers at a table between them" />
-                <span class="work-title">Dication Send at the Hall of the Immortals</span>
-                <span class="work-meta">2024 · Audiovisual performance, light-activated fan</span>
+                <span class="work-caption">
+                  <span class="work-title">Dication Send at the Hall of the Immortals</span>
+                  <span class="work-meta">2024 · Audiovisual performance, light-activated fan</span>
+                </span>
               </a>
             </li>
             <li data-blurb="Eyes taken from computer-generated faces of people who never existed fill a grid, and visitors who stand in front of the webcam add their own.">
               <a class="work" href="works/these-eyes-do-not-exist.html">
                 <img loading="lazy" src="images/untitled-2023-eyes/visitor-card.jpg" alt="A visitor looking at a vertical monitor filled with a grid of cropped eyes, a webcam on the plinth below" />
-                <span class="work-title">These Eyes Do Not Exist</span>
-                <span class="work-meta">2023 · Browser, webcam, OpenCV, StyleGAN, fakeface REST API</span>
+                <span class="work-caption">
+                  <span class="work-title">These Eyes Do Not Exist</span>
+                  <span class="work-meta">2023 · Browser, webcam, OpenCV, StyleGAN, fakeface REST API</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A collection of videos sent by the artist's mother of the inside of her purse are synced to fireball events from the American Meteor Society YouTube channel.">
               <a class="work" href="works/everyday-once-in-a-lifetime.html">
                 <img loading="lazy" src="images/thesis-2023/3189-card.jpg" alt="Two videos side by side on a wall-mounted TV" />
-                <span class="work-title">Everyday. Once in a Lifetime.</span>
-                <span class="work-meta">2023 · Video, 17:24 min</span>
+                <span class="work-caption">
+                  <span class="work-title">Everyday. Once in a Lifetime.</span>
+                  <span class="work-meta">2023 · Video, 17:24 min</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A zipper with black fabric covers a gallery wall; its pull moves back and forth on its own and, turned into a speaker, plays a recording of the artist's mother speaking.">
               <a class="work" href="works/wall.html">
                 <img loading="lazy" src="images/thesis-2023/3262-sm.jpg" alt="Light through the opening of a zipper across a black curtain" />
-                <span class="work-title">Wall (from the zipper series)</span>
-                <span class="work-meta">2023 · Black curtain and zipper</span>
+                <span class="work-caption">
+                  <span class="work-title">Wall (from the zipper series)</span>
+                  <span class="work-meta">2023 · Black curtain and zipper</span>
+                </span>
               </a>
             </li>
             <li data-blurb="Instructions for a walk are performed and transformed during the process.">
               <a class="work" href="works/walking-poems.html">
                 <img loading="lazy" src="images/thesis-2023/3241-sm.jpg" alt="A vertical screen, a framed photograph and two mounted sheets of paper" />
-                <span class="work-title">Walking Poems: SAIC Gallery</span>
-                <span class="work-meta">2023 · Video, color print, water soluble paper</span>
+                <span class="work-caption">
+                  <span class="work-title">Walking Poems: SAIC Gallery</span>
+                  <span class="work-meta">2023 · Video, color print, water soluble paper</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A KUKA robot rocks a wooden chair above the ground.">
               <a class="work" href="works/rocking-chair.html">
                 <img loading="lazy" src="images/rocking-chair/side-card.jpg" alt="An orange KUKA robotic arm gripping the back of a black wooden chair and tilting it, in front of a white curtain (edited: the green screen behind it was recolored white)" />
-                <span class="work-title">Rocking Chair</span>
-                <span class="work-meta">2023 · KUKA robotic arm and wooden chair</span>
+                <span class="work-caption">
+                  <span class="work-title">Rocking Chair</span>
+                  <span class="work-meta">2023 · KUKA robotic arm and wooden chair</span>
+                </span>
               </a>
             </li>
             <li data-blurb="The video is of a live feed from the El Paso, Texas – Ciudad Juárez, Mexico International Border Bridge.">
               <a class="work" href="works/backpack.html">
                 <img loading="lazy" src="images/backpack/zipper-card.jpg" alt="A blue live feed glowing through the open zipper of a black backpack" />
-                <span class="work-title">Backpack (from the zipper series)</span>
-                <span class="work-meta">2021 · Backpack, monitor, and zipper</span>
+                <span class="work-caption">
+                  <span class="work-title">Backpack (from the zipper series)</span>
+                  <span class="work-meta">2021 · Backpack, monitor, and zipper</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A recorded live coding performance cycles endlessly on a server, in sync with satellite images from NASA; each visitor arrives wherever it happens to be.">
               <a class="work" href="works/satellite.html">
                 <img loading="lazy" src="images/satellite/screening-card.jpg" alt="The outdoor screening at Mission Marquee Plaza at dusk: the old drive-in screen shows the video, an audience in lawn chairs on the grass in front" />
-                <span class="work-title">Satellite</span>
-                <span class="work-meta">2021 · Live coding performance, NASA satellite images</span>
+                <span class="work-caption">
+                  <span class="work-title">Satellite</span>
+                  <span class="work-meta">2021 · Live coding performance, NASA satellite images</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A dystopian digital realm that imagines life after the fall of five internet beasts, where posts tagged #luminariasa were altered and disrupted on the screen in real time.">
               <a class="work" href="works/post-data.html">
                 <img loading="lazy" src="images/post-data/viewer-card.jpg" alt="A person in silhouette, seated in front of a wall-sized projection of torn and layered images and text" />
-                <span class="work-title">Post-Data</span>
-                <span class="work-meta">2019 · Interactive projection, social media posts</span>
+                <span class="work-caption">
+                  <span class="work-title">Post-Data</span>
+                  <span class="work-meta">2019 · Interactive projection, social media posts</span>
+                </span>
               </a>
             </li>
             <li data-blurb="A sound installation that mixes local radio stations, generated sine tones, and white noise through 23 speakers placed around a bicycle wheel.">
               <a class="work" href="works/spectrum.html">
                 <img loading="lazy" src="images/spectrum/wheel-card.jpg" alt="A bicycle wheel lined with small speakers, standing on a pole in a room with peeling walls, cables running to a box on the floor" />
-                <span class="work-title">Spectrum</span>
-                <span class="work-meta">2017 · 23 speakers, bicycle wheel, FM radio</span>
+                <span class="work-caption">
+                  <span class="work-title">Spectrum</span>
+                  <span class="work-meta">2017 · 23 speakers, bicycle wheel, FM radio</span>
+                </span>
               </a>
             </li>
           </ul>

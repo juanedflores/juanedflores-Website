@@ -163,6 +163,12 @@ img {
    scrolling can always go far enough to bring the header to the top. After,
    it's as tall as the window is (dvh). */
 .home {
+  /* a work's caption, in the grid and the index's preview: its title, the
+     line under it, and how far both stand in from the mark beside them
+     (.home .work-caption) */
+  --title-size: 1.85rem;
+  --meta-size: 0.82rem;
+  --mark-indent: calc(var(--title-size) * 0.52);
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -197,6 +203,13 @@ img {
   max-width: 1200px;
   margin: 0 auto;
   padding: 36px 32px 0;
+  /* the line the tabs stand on (.site-nav), along its bottom, the width of
+     the column */
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 2px no-repeat content-box;
+}
+/* not over the reel, where it would be ink on the picture (js/intro.js) */
+.home > .site-header.unlined {
+  background: none;
 }
 /* bold and inked like the works' titles (the filter is in each page), so
    it stays above them; monospace, so it keeps its length while the reel's
@@ -231,6 +244,8 @@ img {
   content: attr(data-shown);
   position: absolute;
   inset: 0;
+  /* set in the same place as the letters it copies, inside any box */
+  padding: inherit;
   color: #fff;
   clip-path: inset(0 0 calc(100% - var(--cut, 0px)) 0);
   pointer-events: none;
@@ -239,33 +254,65 @@ img {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.home [data-ride].on-reel::before {
-  background: #fff;
+/* on the reel the page you're on is underlined in white, in the copy, so it
+   goes with the white; once over the edge it's the tab below */
+.home .site-nav a[aria-current='page']::after {
+  box-shadow: inset 0 -2px 0 #fff;
 }
+
+/* Works and About as folder tabs, standing on a line across the column under
+   the name (the header's bottom edge, drawn in .site-header). The page
+   you're on is the folder in front: its tab outlined in ink, the line going
+   up around it and on, and open at the bottom, so the page below is its
+   folder. The other is a folder behind, grey, the line running under it. */
 .site-nav {
+  --tab-front: var(--paper);
+  --tab-back: rgba(0, 0, 0, 0.06);
   display: flex;
-  gap: 28px;
+  gap: 6px;
+  /* down on the line, whatever the name beside it does */
+  align-self: flex-end;
   font-family: var(--mono);
   font-size: 0.9rem;
 }
 .site-nav a {
   position: relative;
+  z-index: 0;
+  padding: 6px 12px 5px;
+  border-radius: 6px 6px 0 0;
+  background-color: var(--tab-back);
   text-decoration: none;
+  transition: background-color 0.15s;
 }
 .site-nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  background-color: rgba(0, 0, 0, 0.11);
 }
-/* the page you're on: a solid line under it, heavier than hover's */
+/* the front tab reaches a little below the line, and its fill there covers
+   the line under it, whichever way the browser rounds the two (Firefox and
+   Chrome differ by a pixel); its outline stops at the line */
 .site-nav a[aria-current='page'] {
-  text-decoration: none;
+  margin-bottom: -3px;
+  padding-bottom: 8px;
+  background: none;
 }
+.site-header:not(.unlined) .site-nav a[aria-current='page'] {
+  background: linear-gradient(var(--tab-front), var(--tab-front)) left bottom / 100% 6px no-repeat;
+}
+/* the front tab: filled, over the line, and outlined on three sides (on the
+   home page, only what's past the reel's edge: above it the letters are
+   white, and the underline is in their copy) */
 .site-nav a[aria-current='page']::before {
   content: '';
   position: absolute;
-  inset: auto 0 -5px;
-  height: 2px;
-  background: currentColor;
+  inset: 0 0 3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tab-front);
+  box-shadow:
+    inset 2px 0 0 var(--ink),
+    inset -2px 0 0 var(--ink),
+    inset 0 2px 0 var(--ink);
+  clip-path: inset(max(0px, var(--cut, 0px)) 0 0 0);
   pointer-events: none;
 }
 
@@ -355,33 +402,60 @@ img {
 }
 .page-at {
   margin-right: 6px;
+  color: var(--ink);
+  font-weight: 600;
   white-space: nowrap;
+}
+/* the arrows in a pair of boxes framed like Index, as tall as it is (its
+   line of text, padding and frame), sharing the line between them */
+.page-turns {
+  display: flex;
+}
+.page-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(1.5em + 13px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.page-turn + .page-turn {
+  margin-left: -1.5px;
 }
 /* drawn, not typed: an arrow character comes from whichever font has one,
    and sits differently in each */
-.page-turn {
-  display: flex;
-  padding: 4px;
-  border: none;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
 .page-turn svg {
-  width: 18px;
+  width: 16px;
   height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }
-/* the ← arrow bent back on itself is the → one, mirrored */
+/* the arrow bent back on itself, its bars thinner than a triangle, drawn a
+   size up so it weighs as much; the ← one is the → one, mirrored */
+.page-turn.round svg {
+  width: 20px;
+  height: 15px;
+}
 .page-turn[data-turn='-1'].round svg {
   transform: scaleX(-1);
 }
-.page-turn:hover:not(:disabled) {
-  color: var(--ink);
+/* filled in like Index: under the pointer, or (with no pointer to rest
+   there and leave it filled) while a finger is on it */
+@media (hover: hover) {
+  .page-turn:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.page-turn:active:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
 }
 .page-turn:disabled {
   opacity: 0.35;
@@ -406,10 +480,6 @@ img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
   margin-bottom: 14px;
-  transition: opacity 0.2s;
-}
-.work:hover img {
-  opacity: 0.88;
 }
 .work-title {
   display: block;
@@ -424,10 +494,10 @@ img {
 }
 
 /* the foot of every page, like the foot of a printed sheet: under a heavy
-   rule and a thin one across the window, its words in the column, and
-   beside them a line from A to B, like the mark's. All of it in ink, printed
-   through the same filter as the name and the works' titles (the filter is
-   in each page). */
+   rule and a thin one across the window, a light grey like the index's
+   rows, its words in the column, and beside them a line from A to B, like
+   the mark's. All of it printed through the same filter as the name and the
+   works' titles (the filter is in each page). */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -435,8 +505,11 @@ img {
   gap: 8px 20px;
   padding: 28px max(32px, calc((100% - 1200px) / 2 + 32px)) 48px;
   border-top: 5px solid var(--ink);
-  /* the thin rule, a little below the heavy one */
-  background: linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1px no-repeat;
+  /* the thin rule, a little below the heavy one, and the grey from under
+     it, so the two rules keep the page's light between them */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1px no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)) 0 4px / 100% 100% no-repeat;
   color: #4a4a4a;
   font-family: var(--mono);
   font-weight: 500;
@@ -472,7 +545,8 @@ img {
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  padding-top: 32px;
+  /* closer under the header's line, which already sets it apart */
+  padding-top: 24px;
   padding-bottom: 32px;
 }
 .home .section-title {
@@ -481,6 +555,10 @@ img {
 .home .shelf {
   --gap-x: 32px;
   --gap-y: 28px;
+  /* how far each work's grey reaches past it into the gutters
+     (.home .work::before): 12px of page left between them either way */
+  --card-x: 10px;
+  --card-y: 8px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -543,7 +621,7 @@ img {
   list-style: none;
 }
 /* inset like the Index button's word, so the one being previewed can be
-   filled in the same way */
+   filled in the same way; each on a light grey, under that dark fill */
 .index-list .index-title {
   position: relative;
   z-index: 0;
@@ -553,24 +631,17 @@ img {
   gap: 16px;
   padding: 12px;
   border-bottom: 1px solid var(--line);
+  background-color: rgba(0, 0, 0, 0.06);
   color: var(--muted);
   font-weight: 600;
   font-size: 1.1rem;
   line-height: 1.35;
   text-decoration: none;
-  transition:
-    color 0.2s,
-    background-color 0.2s;
+  transition: color 0.2s;
 }
 .index-list .index-title:hover,
 .index-list .index-title:focus-visible {
   color: var(--ink);
-}
-/* the one under the pointer, a light grey under the dark fill */
-@media (hover: hover) {
-  .index-list .index-title:hover {
-    background-color: rgba(0, 0, 0, 0.06);
-  }
 }
 /* the one being previewed, dark like the pressed button: the fill grows in
    from the left, the words turning light as it passes, and draws back the
@@ -667,6 +738,19 @@ img {
     opacity: 1;
   }
 }
+/* arriving at the works (the Works link from another page), they come in like
+   the about page's parts: the bar, then each work on the page in turn. Only
+   while the page is arriving (.entering, in the page from the first paint;
+   js/works.js takes it off after), so a page turned or shown again doesn't
+   replay it. A page is four works, so its first is 4n + 1. */
+.home.entering .works-bar,
+.home.entering .works > li {
+  animation: about-in 0.6s ease-out both;
+}
+.home.entering .works > li:nth-child(4n + 1) { animation-delay: 0.09s; }
+.home.entering .works > li:nth-child(4n + 2) { animation-delay: 0.18s; }
+.home.entering .works > li:nth-child(4n + 3) { animation-delay: 0.27s; }
+.home.entering .works > li:nth-child(4n + 4) { animation-delay: 0.36s; }
 /* back from the index, the rest of the grid fades in (js/works.js staggers it) */
 .home .works li.arriving {
   animation: index-fade 0.45s ease-out both;
@@ -693,6 +777,8 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .index-panel.closing,
   .index-preview.fresh *,
+  .home.entering .works-bar,
+  .home.entering .works > li,
   .home .works li.arriving,
   .home .works.turn-next > li,
   .home .works.turn-prev > li {
@@ -737,9 +823,40 @@ img {
   min-height: 0;
 }
 .home .work {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+/* pointed at, a work sits on the grey of the index's rows and the foot,
+   reaching a little into the gutters around it (--card-x and --card-y, on
+   .shelf) so its photo isn't at the grey's edge. The photo itself stays as
+   it is. */
+.home .work::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--card-y)) calc(-1 * var(--card-x));
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .home .work:hover::before {
+    opacity: 1;
+  }
+}
+/* and none of it shows around the edges of the index, open over the grid:
+   not the grey of a work still pointed at, nor the rough edge of a
+   caption's mark, which reaches a hair past the panels' edges. Both are
+   back as the index starts closing. */
+.home .shelf:has(.index-panel:not([hidden]):not(.closing)) .work::before {
+  opacity: 0;
+}
+.home .shelf:has(.index-panel:not([hidden]):not(.closing)) .works .work-caption::before {
+  visibility: hidden;
 }
 .home .work img {
   flex: 1;
@@ -754,6 +871,7 @@ img {
   white-space: nowrap;
   text-overflow: ellipsis;
   color: #4a4a4a;
+  font-size: var(--meta-size);
   font-weight: 500;
 }
 /* set like a letterpress poster: condensed wood-type capitals, printed
@@ -767,21 +885,50 @@ img {
   /* until it arrives, the nearest in width most computers have */
   font-family: 'League Gothic', Impact, 'Arial Narrow', sans-serif;
   font-weight: 400;
-  font-size: 1.85rem;
+  font-size: var(--title-size);
   line-height: 1.05;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   filter: url(#ink);
 }
+/* a work's title and the line under it, standing in from a bar of ink at
+   the left that runs beside both: from the top of the title's capitals
+   (League Gothic's start 0.16em down its line, at this line height) to the
+   foot of the line under it (Plex Mono's sits 0.425em above the bottom of
+   its line, at the page's 1.6). Inked like the titles, by a copy of their
+   filter that leaves the bar room for its rough edges (#ink-mark, in
+   index.html). */
+.home .work-caption {
+  position: relative;
+  display: block;
+  padding-left: var(--mark-indent);
+}
+.home .work-caption::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--title-size) * 0.16);
+  bottom: calc(var(--meta-size) * 0.425);
+  left: 0;
+  width: calc(var(--title-size) * 0.2);
+  background: currentColor;
+  filter: url(#ink-mark);
+}
 /* in the grid, one line at every width, so the photos line up and get the
    room; a title too long for it slides along to show the rest
-   (js/titles.js), or is cut short. The index's preview keeps its two lines. */
+   (js/titles.js), or is cut short. Its words slide inside a box of their
+   own (.title-clip), so they pass beside the mark, never under it. The
+   index's preview keeps its two lines. */
 .home .works .work-title {
   display: block;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.home .works .work-title.marquee {
+.home .works .title-clip {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home .works .work-title.marquee .title-clip {
   text-overflow: clip;
 }
 .home .works .work-title.marquee .title-text {
@@ -1531,6 +1678,8 @@ body > .point-chip::after {
   .home .shelf {
     --gap-x: 14px;
     --gap-y: 14px;
+    --card-x: 4px;
+    --card-y: 4px;
   }
   .home .site-footer {
     padding-top: 10px;
@@ -1551,16 +1700,21 @@ body > .point-chip::after {
   .index-preview.inline .work-title {
     display: none;
   }
+  /* and with no title, no mark */
+  .index-preview.inline .work-caption {
+    padding-left: 0;
+  }
+  .index-preview.inline .work-caption::before {
+    content: none;
+  }
   .index-preview.inline .index-blurb {
     font-size: 0.92rem;
   }
   .home .work img {
     margin-bottom: 8px;
   }
-  .home .work-title {
-    font-size: 1.25rem;
-  }
-  .home .work-meta {
-    font-size: 0.75rem;
+  .home {
+    --title-size: 1.25rem;
+    --meta-size: 0.75rem;
   }
 }
