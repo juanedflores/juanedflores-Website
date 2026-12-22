@@ -867,6 +867,23 @@ img {
 .prose p {
   margin: 0 0 1em;
 }
+/* a song's words, set apart from the prose around them, a line each */
+.lyrics {
+  margin: 1.4em 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  font-style: italic;
+}
+.lyrics p {
+  margin: 0;
+}
+/* the word that introduces them sits right on top */
+.prose .lyrics-label {
+  margin-bottom: 0.4em;
+}
+.lyrics-label + .lyrics {
+  margin-top: 0;
+}
 
 .piece {
   display: grid;
@@ -916,6 +933,15 @@ img {
   display: block;
   width: 100%;
   height: auto;
+  background: #000;
+}
+/* and one that lives on YouTube, at the shape of its frame */
+.piece-photos iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
   background: #000;
 }
 .piece-photos img {

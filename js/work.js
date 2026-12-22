@@ -6,6 +6,16 @@
 } : function (start) {
   start();
 })(function () {
+  // a main image that moves holds still for anyone who asks for less
+  // motion, with controls to play it
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
+
   var box = document.querySelector('.lightbox');
   if (!box) return;
   var img = box.querySelector('img');

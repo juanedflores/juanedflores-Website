@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wall (from the zipper series), 2023 · Juan Eduardo Flores</title>
+    <meta name="description" content="Wall (from the zipper series) (2023) by Juan Eduardo Flores: a zipper with black fabric covers a gallery wall, its pull moving back and forth on its own and playing a recording of the artist's mother speaking." />
+    <!-- how a link to this page looks when it's shared -->
+    <link rel="canonical" href="https://juanedflores.com/works/wall.html" />
+    <meta property="og:site_name" content="Juan Eduardo Flores" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Wall (from the zipper series), 2023 · Juan Eduardo Flores" />
+    <meta property="og:description" content="Wall (from the zipper series) (2023) by Juan Eduardo Flores: a zipper with black fabric covers a gallery wall, its pull moving back and forth on its own and playing a recording of the artist's mother speaking." />
+    <meta property="og:url" content="https://juanedflores.com/works/wall.html" />
+    <meta property="og:image" content="https://juanedflores.com/images/share/untitled-2023.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Light through the opening of a zipper across a black curtain" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
+    <!-- the mark: point A to point B, by a winding road -->
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../resources/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <script src="../js/work.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="../index.html">Juan Eduardo Flores</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html#works" aria-current="page">Works</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="work-head">
+        <h1><i>Wall (from the zipper series)</i></h1>
+        <p class="work-meta">2023 · Black curtain and zipper</p>
+      </header>
+
+      <video class="hero" autoplay muted loop playsinline poster="../videos/untitled-2023-closing-poster.jpg" aria-label="The pull sliding along the zipper across the black curtain, the line of light behind it narrowing">
+        <source src="../videos/untitled-2023-closing.mp4" type="video/mp4" />
+      </video>
+
+      <div class="work-body">
+        <div class="prose">
+          <p>A zipper with black fabric covers a gallery wall, and its pull moves back and forth on its own. It is also a sound installation: the pull mechanism is turned into a speaker that plays a recording of my mother speaking.</p>
+          <p class="exhibited">
+            Exhibited in <a href="thesis-2023.html">Thesis Exhibition, SAIC Galleries, Chicago, 2023 →</a>
+          </p>
+          <p class="credit">Photos: Eugene Tang</p>
+          <!-- DRAFT: who took the videos and the photo of the visitors (the Instagram post credits Eugene only for the close-ups) -->
+        </div>
+        <div class="piece-photos">
+          <video controls playsinline preload="none" poster="../videos/untitled-2023-pull-poster.jpg" aria-label="A close-up of the zipper's pull on the black fabric, in black and white, with sound">
+            <source src="../videos/untitled-2023-pull.mp4" type="video/mp4" />
+          </video>
+          <button class="whole" type="button"><img loading="lazy" src="../images/untitled-2023/gallery-sm.jpg" data-full="../images/untitled-2023/gallery.jpg" alt="The black curtain covering the far wall of the gallery, visitors standing in front of it" /></button>
+          <button class="wide" type="button"><img loading="lazy" src="../images/thesis-2023/3262-sm.jpg" data-full="../images/thesis-2023/3262.jpg" alt="Light through the opening of a zipper across a black curtain" /></button>
+          <button type="button"><img loading="lazy" src="../images/thesis-2023/3221-sm.jpg" data-full="../images/thesis-2023/3221.jpg" alt="The curtain's zipper, closed" /></button>
+          <button type="button"><img loading="lazy" src="../images/thesis-2023/3255-sm.jpg" data-full="../images/thesis-2023/3255.jpg" alt="The curtain's zipper, partly open" /></button>
+          <button class="wide" type="button"><img loading="lazy" src="../images/thesis-2023/3232-sm.jpg" data-full="../images/thesis-2023/3232.jpg" alt="The curtain in the gallery, between the TV and the right wall" /></button>
+        </div>
+      </div>
+    </main>
+
+    <div class="lightbox" hidden>
+      <button class="lightbox-close" type="button">close ×</button>
+      <img alt="" />
+    </div>
+
+    <footer class="site-footer">
+      <span>Last updated <time class="updated" datetime="2026-10-15">October 15, 2026</time></span>
+      <script>
+        // when the site was last published, as the server tells it; a browser
+        // that isn't told gives the time now, so then the date above stays
+        (function () {
+          var at = new Date(document.lastModified);
+          if (isNaN(at) || Date.now() - at < 60000) return;
+          var el = document.querySelector('.updated');
+          el.dateTime = at.toISOString().slice(0, 10);
+          el.textContent = at.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        })();
+      </script>
+    </footer>
+  </body>
+</html>
