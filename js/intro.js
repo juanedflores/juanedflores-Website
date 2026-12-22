@@ -45,16 +45,26 @@
   var NOISE = '#%&*+=-_/\\|<>~^:;01    ';
 
   var riders = Array.prototype.slice.call(header.querySelectorAll('[data-ride]')).map(function (el) {
-    // screen readers get the words; the letters on screen can turn to noise
+    // screen readers get the words (the name's own label, where the letters
+    // on screen spell it another way); the letters on screen can turn to noise
     var text = el.textContent;
+    // Letters set backwards in the page (.flip: the name's 3), by their place
+    // in it. On the reel it reads as it's written there (data-reel: Eduardo,
+    // with its E); once wholly past the edge, as the page has it.
+    var flips = Array.prototype.map.call(el.querySelectorAll('.flip'), function (f) {
+      var before = document.createRange();
+      before.setStart(el, 0);
+      before.setEndBefore(f);
+      return before.toString().length;
+    });
     var shown = document.createElement('span');
     shown.setAttribute('aria-hidden', 'true');
-    shown.textContent = text;
-    el.setAttribute('aria-label', text);
-    el.setAttribute('data-shown', text);
+    el.setAttribute('aria-label', el.getAttribute('aria-label') || text);
     el.textContent = '';
     el.appendChild(shown);
-    return { el: el, shown: shown, text: text, rolled: 0, noisy: false };
+    var r = { el: el, shown: shown, text: text, reel: el.getAttribute('data-reel') || text, flips: flips, below: past, rolled: 0, noisy: false };
+    show(r, past ? text : r.reel);
+    return r;
   });
 
   // Works: glide down past the reel, rather than jump past the header to the
@@ -102,9 +112,22 @@
     });
   }
 
-  // the letters, and their white copy for above the edge
+  // the letters, and their white copy for above the edge (plain letters: it
+  // only shows while the name reads as it does on the reel, unturned); past
+  // the edge, the letters set backwards turned, noise or not
   function show(r, text) {
-    r.shown.textContent = text;
+    r.shown.textContent = '';
+    var from = 0;
+    if (r.below) {
+      r.flips.forEach(function (at) {
+        var turned = document.createElement('span');
+        turned.className = 'flip';
+        turned.textContent = text.charAt(at);
+        r.shown.append(text.slice(from, at), turned);
+        from = at + 1;
+      });
+    }
+    r.shown.append(text.slice(from));
     r.el.setAttribute('data-shown', text);
   }
 
@@ -132,18 +155,25 @@
       r.el.style.setProperty('--cut', Math.max(-1, Math.min(height + 1, cut)) + 'px');
       r.el.classList.toggle('on-reel', cut > height / 2);
 
+      // wholly under the edge (the white copy cut away to nothing), the
+      // letters read as the page has them; it happens in the noise
+      var below = cut <= 0;
+      var turned = below !== r.below;
+      r.below = below;
+      var words = below ? r.text : r.reel;
+
       // in the passage: the nearer the edge is to the middle of the letters,
       // the more of them are lost to noise, flickering while they're there
       var amount = reduced ? 0 : Math.max(0, 1 - Math.abs(cut - height / 2) / (height / 2 + 14));
       if (amount > 0) {
-        if (now - r.rolled > 60) {
-          show(r, garble(r.text, Math.min(0.9, amount * 1.3)));
+        if (turned || now - r.rolled > 60) {
+          show(r, garble(words, Math.min(0.9, amount * 1.3)));
           r.rolled = now;
         }
         r.noisy = true;
         noisy = true;
-      } else if (r.noisy) {
-        show(r, r.text);
+      } else if (r.noisy || turned) {
+        show(r, words);
         r.noisy = false;
       }
     });

@@ -210,6 +210,14 @@ img {
   text-decoration: none;
   filter: url(#ink);
 }
+/* the 3 that stands for the E, turned to face the way the E does; the
+   space after it kept after it, rather than mirrored in front */
+.site-name .flip {
+  display: inline-block;
+  transform: scaleX(-1);
+  letter-spacing: 0;
+  margin-right: 0.05em;
+}
 /* home: js/intro.js lifts the name, Works and About onto the reel and
    carries them across its bottom edge, a border that cuts through the
    letters: white above it, ink below. The white is a copy of the letters
