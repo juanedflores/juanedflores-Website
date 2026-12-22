@@ -934,6 +934,18 @@ img {
 .home .works .work-title.marquee .title-text {
   display: inline-block;
   animation: title-slide var(--slide) ease-in-out 1s infinite alternate;
+  will-change: transform;
+}
+/* inked on its sliding words, rather than on the box they slide in. Inked
+   on the box, the ink would have to be drawn again at every step of the
+   slide, and iOS doesn't: it moves along the first picture, of only what was
+   in view, so the words that start out of view never appear. Inked
+   themselves, the words carry all of their ink, and nothing is drawn again. */
+.home .works .work-title.marquee {
+  filter: none;
+}
+.home .works .work-title.marquee .title-text {
+  filter: url(#ink);
 }
 /* the filter's own drawing, kept out of the layout */
 .defs {
