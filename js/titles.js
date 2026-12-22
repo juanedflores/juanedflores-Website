@@ -2,8 +2,8 @@
 // every width) slides along to show the rest, there and back, resting at
 // each end. A title that fits stays still, and with reduced motion a long
 // one is just cut short, as before. Each title is watched for its size, and
-// measured again when the fonts arrive, so this follows page turns, rotation
-// and the type changing.
+// its words too while they slide, so this follows page turns, rotation and
+// the type arriving.
 
 (function () {
   var titles = document.querySelectorAll('.home .works .work-title');
@@ -17,18 +17,28 @@
     var clip = title.firstElementChild;
     var text = clip.firstElementChild;
     var over = text.getBoundingClientRect().width - clip.clientWidth;
+    var sliding = title.classList.contains('marquee');
     if (over > 1 && !still.matches) {
       title.style.setProperty('--shift', -Math.ceil(over) + 'px');
       title.style.setProperty('--slide', (over / PACE + REST).toFixed(2) + 's');
-      title.classList.add('marquee');
-    } else {
+      if (!sliding) {
+        title.classList.add('marquee');
+        // and its words while they slide, in a box of their own: their width
+        // changes when the fonts arrive while the title's box (of a set line
+        // height) doesn't, and a title measured in the wider stand-in type
+        // would slide too far once its own came in, out past its end.
+        // Safari never says when a font has arrived.
+        watch.observe(text);
+      }
+    } else if (sliding) {
       title.classList.remove('marquee');
+      watch.unobserve(text);
     }
   }
 
   var watch = new ResizeObserver(function (entries) {
     entries.forEach(function (entry) {
-      fit(entry.target);
+      fit(entry.target.closest('.work-title'));
     });
   });
   Array.prototype.forEach.call(titles, function (title) {
@@ -46,8 +56,7 @@
   still.addEventListener('change', function () {
     Array.prototype.forEach.call(titles, fit);
   });
-  // and again when a font arrives: the words change width, but a box with a
-  // set line height doesn't change size, so the watch above wouldn't know
+  // and again when a font arrives, in the browsers that say so
   if (document.fonts) {
     document.fonts.addEventListener('loadingdone', function () {
       Array.prototype.forEach.call(titles, fit);
