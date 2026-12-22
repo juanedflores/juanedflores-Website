@@ -198,13 +198,17 @@ img {
   margin: 0 auto;
   padding: 36px 32px 0;
 }
+/* bold and inked like the works' titles (the filter is in each page), so
+   it stays above them; monospace, so it keeps its length while the reel's
+   edge turns its letters to noise (js/intro.js) */
 .site-name {
   font-family: var(--mono);
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
+  filter: url(#ink);
 }
 /* home: js/intro.js lifts the name, Works and About onto the reel and
    carries them across its bottom edge, a border that cuts through the
@@ -290,23 +294,40 @@ img {
   justify-content: space-between;
   gap: 16px;
 }
-/* framed, so it reads as a button; filled in while the index is open */
+/* framed in ink, with a list drawn before the word, so it stands out from
+   the grey of the bar and reads as a button; filled in on hover and while
+   the index is open */
 .index-toggle {
-  padding: 3px 12px;
-  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 12px;
+  border: 1.5px solid var(--ink);
   background: none;
-  color: inherit;
+  color: var(--ink);
   font: inherit;
+  font-weight: 600;
   letter-spacing: inherit;
   text-transform: inherit;
   line-height: 1.5;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
-.index-toggle:hover {
-  color: var(--ink);
+/* hidden until js/works.js can run it */
+.index-toggle[hidden] {
+  display: none;
 }
+.index-toggle svg {
+  flex: none;
+  width: 14px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.index-toggle:hover,
 .index-toggle[aria-expanded='true'] {
-  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
@@ -394,29 +415,32 @@ img {
   font-size: 0.82rem;
 }
 
-/* the foot of every page: a dark band the width of the window, its words in
-   the column above, and beside them a line from A to B, like the mark's */
+/* the foot of every page, like the foot of a printed sheet: under a heavy
+   rule and a thin one across the window, its words in the column, and
+   beside them a line from A to B, like the mark's. All of it in ink, printed
+   through the same filter as the name and the works' titles (the filter is
+   in each page). */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
   padding: 28px max(32px, calc((100% - 1200px) / 2 + 32px)) 48px;
-  /* grain: a tile of gray noise, soft-lit onto the band's color */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
-      0 0 / 240px 240px,
-    #3a3f45;
-  background-blend-mode: soft-light;
-  color: rgba(237, 241, 245, 0.7);
+  border-top: 5px solid var(--ink);
+  /* the thin rule, a little below the heavy one */
+  background: linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1px no-repeat;
+  color: #4a4a4a;
   font-family: var(--mono);
+  font-weight: 500;
   font-size: 0.8rem;
+  filter: url(#ink);
 }
 .site-footer time {
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
 }
 .site-footer a {
-  color: var(--paper);
+  color: var(--ink);
   text-decoration: none;
 }
 .site-footer a:hover {
@@ -428,9 +452,9 @@ img {
   flex: 1 1 80px;
   height: 7px;
   background:
-    radial-gradient(circle closest-side, var(--paper) 65%, transparent) left center / 7px 7px no-repeat,
-    radial-gradient(circle closest-side, var(--paper) 65%, transparent) right center / 7px 7px no-repeat,
-    repeating-linear-gradient(90deg, rgba(237, 241, 245, 0.32) 0 1px, transparent 1px 5px) center / calc(100% - 16px) 1px no-repeat;
+    radial-gradient(circle closest-side, var(--ink) 65%, transparent) left center / 7px 7px no-repeat,
+    radial-gradient(circle closest-side, var(--ink) 65%, transparent) right center / 7px 7px no-repeat,
+    repeating-linear-gradient(90deg, rgba(20, 20, 20, 0.5) 0 1px, transparent 1px 5px) center / calc(100% - 16px) 1px no-repeat;
 }
 
 /* ---------- home: the works fit the window ---------- */
@@ -576,6 +600,9 @@ img {
    in the grid in the top row, the line about the work in the bottom one */
 .index-preview:not(.inline):not([hidden]) {
   display: grid;
+  /* no wider than the column, however long the materials line: that's cut
+     short, as in the grid */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   row-gap: var(--gap-y);
 }
@@ -712,18 +739,53 @@ img {
   aspect-ratio: auto;
   margin-bottom: 10px;
 }
+/* darker than the other grey and a step heavier, to hold its own under the
+   heavy titles */
 .home .work-meta {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  color: #4a4a4a;
+  font-weight: 500;
 }
+/* set like a letterpress poster: condensed wood-type capitals, printed
+   through the ink filter in index.html. One weight only, so not the 600 of
+   other titles, which the browser would fake. */
 .home .work-title {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: 1.1rem;
-  line-height: 1.35;
+  /* until it arrives, the nearest in width most computers have */
+  font-family: 'League Gothic', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  filter: url(#ink);
+}
+/* in the grid, one line at every width, so the photos line up and get the
+   room; a title too long for it slides along to show the rest
+   (js/titles.js), or is cut short. The index's preview keeps its two lines. */
+.home .works .work-title {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.home .works .work-title.marquee {
+  text-overflow: clip;
+}
+.home .works .work-title.marquee .title-text {
+  display: inline-block;
+  animation: title-slide var(--slide) ease-in-out 1s infinite alternate;
+}
+/* the filter's own drawing, kept out of the layout */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 .home .site-footer {
   padding-top: 20px;
@@ -1401,6 +1463,11 @@ body > .point-chip::after {
   .site-header {
     padding-top: 24px;
   }
+  /* the name across the width of the smallest phones, on one line: its 19
+     letters and their spacing are 12.35em wide */
+  .site-name {
+    font-size: min(1.45rem, calc((100vw - 40px) / 12.5));
+  }
   .page {
     padding-top: 28px;
     padding-bottom: 48px;
@@ -1482,20 +1549,8 @@ body > .point-chip::after {
   .home .work img {
     margin-bottom: 8px;
   }
-  /* one line, so the photos line up and get the room; a title too long for
-     it slides along to show the rest (js/titles.js), or is cut short */
   .home .work-title {
-    display: block;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 0.95rem;
-  }
-  .home .work-title.marquee {
-    text-overflow: clip;
-  }
-  .home .work-title.marquee .title-text {
-    display: inline-block;
-    animation: title-slide var(--slide) ease-in-out 1s infinite alternate;
+    font-size: 1.25rem;
   }
   .home .work-meta {
     font-size: 0.75rem;

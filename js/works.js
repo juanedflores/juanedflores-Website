@@ -1,7 +1,8 @@
 // Home page: the bar above the works.
 // Index opens a list of every work by title over the left column of the grid;
-// clicking one (or tabbing to it) previews it over the right column, and
-// clicking it again, or the preview, opens it. The preview: its
+// pointing at one (or tabbing to it) previews it over the right column, and
+// clicking it, or the preview, opens it; a pointer on its way across to the
+// preview doesn't change it on the titles it passes over. The preview: its
 // picture, title, year and materials laid out like a thumbnail in the grid,
 // and the line about it from the list (data-blurb) below. It opens on the
 // work at the top right of the page, and the work previewed last stays there
@@ -10,7 +11,8 @@
 // the way it came and the works fading back in. The list and previews
 // are read off the works themselves, so a new work shows up here on its own.
 // On a phone the list takes the whole width and a tapped title opens its
-// preview right under it.
+// preview right under it; with no pointer to hover, the first tap on a title
+// previews it and the second opens it.
 // The page index on the right shows the works four at a time once there are
 // more than fit one screen, turned with its arrows or the ← and → keys; until
 // then it reads 1 / 1. On a touch screen a sideways swipe across the works
@@ -64,12 +66,54 @@
     '<p class="index-blurb"></p>' +
     '<span class="index-go">View work →</span>';
 
-  // a phone: the preview opens under its title; no hover: no closing on
-  // leaving the list
+  // a phone: the preview opens under its title; no hover: tap to preview,
+  // and no closing on leaving the list
   var narrow = window.matchMedia('(max-width: 760px)');
   var touch = window.matchMedia('(hover: none)');
   function tapping() {
     return narrow.matches || touch.matches;
+  }
+
+  // Pointing at a title previews it straight away, unless the pointer is on
+  // its way across to the preview: then the titles it passes over don't
+  // count, and one only does once the pointer rests on it or turns away.
+  // where the pointer has been lately, and when, to tell which way it's going
+  var trail = [];
+  document.addEventListener('mousemove', function (e) {
+    trail.push([e.clientX, e.clientY, performance.now()]);
+    if (trail.length > 8) trail.shift();
+  }, { passive: true });
+  // at x, y and going right, on a line that would land on the preview; only
+  // the last moment counts, not where it was before it last stood still
+  function aiming(x, y) {
+    if (preview.hidden || preview.classList.contains('inline')) return false;
+    var since = performance.now() - 100;
+    var from = null;
+    for (var k = 0; k < trail.length && !from; k++) if (trail[k][2] >= since) from = trail[k];
+    if (!from) return false;
+    var dx = x - from[0];
+    if (dx <= 0) return false;
+    var box = preview.getBoundingClientRect();
+    var landing = y + (y - from[1]) * (box.left - x) / dx;
+    return landing >= box.top - 20 && landing <= box.bottom + 20;
+  }
+  var waiting = null;
+  function point(i, x, y) {
+    clearTimeout(waiting);
+    waiting = null;
+    if (tapping() || !isOpen()) return;
+    if (!aiming(x, y)) return show(i);
+    var at = trail[trail.length - 1];
+    waiting = setTimeout(function () {
+      waiting = null;
+      var now = trail[trail.length - 1];
+      if (now === at) show(i); // it stopped here
+      else point(i, now[0], now[1]);
+    }, 150);
+  }
+  function unpoint() {
+    clearTimeout(waiting);
+    waiting = null;
   }
 
   works.forEach(function (work, i) {
@@ -84,13 +128,16 @@
     year.textContent = work.year;
     a.appendChild(title);
     a.appendChild(year);
-    // tabbed to, not clicked
+    // pointed at with a mouse, or tabbed to (not clicked)
+    a.addEventListener('mouseenter', function (e) { point(i, e.clientX, e.clientY); });
+    a.addEventListener('mouseleave', unpoint);
     a.addEventListener('focus', function () { if (!tapping() && a.matches(':focus-visible')) show(i); });
     a.addEventListener('click', function (e) {
-      // the first click or tap previews, the second goes to the work; one
+      // with a mouse a click goes to the work, previewed yet or not; on a
+      // touch screen the first tap previews and the second goes there; one
       // into a new tab goes straight there
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (showing !== i) {
+      if (tapping() && showing !== i) {
         e.preventDefault();
         show(i);
       }
@@ -208,6 +255,7 @@
   function open(on) {
     clearTimeout(leaving); // a close still waiting from before doesn't count
     leaving = null;
+    unpoint();
     var was = isOpen();
     clearTimeout(closing);
     closing = null;

@@ -37,6 +37,19 @@
          --no-pdf-header-footer --virtual-time-budget=5000 \
          --print-to-pdf=files/juan-eduardo-flores-cv.pdf http://localhost:8765/cv.html -->
   <body class="cv-page">
+    <!-- the site's name is printed through this: its edges roughened by a
+         fine grain, and a few specks where the ink didn't take, like a
+         block print (.site-name in site.css) -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="ink" x="-2%" y="-10%" width="104%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="specks" />
+        <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.4" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
+    </svg>
+
     <header class="site-header">
       <a class="site-name" href="index.html#works">Juan Eduardo Flores</a>
       <nav class="site-nav" aria-label="Site">
@@ -75,15 +88,15 @@
         <h2>Awards</h2>
         <ol class="cv-list">
           <li><span class="cv-year">2021</span><span>New Artists Society Scholarship. School of the Art Institute of Chicago.</span></li>
-          <li><span class="cv-year">2019</span><span>NYFA Immigrant Artist Mentoring Program: San Antonio.</span></li>
           <li><span class="cv-year">2016</span><span>Mortimer Hays-Brandeis Travelling Fellowship. Mexico City, Mexico.</span></li>
         </ol>
       </section>
 
       <section>
-        <h2>Residencies</h2>
+        <h2>Residencies / Group Programs</h2>
         <ol class="cv-list">
           <li><span class="cv-year">2027</span><span>Marfa Winter School. Marfa, TX.</span></li>
+          <li><span class="cv-year">2019</span><span>NYFA Immigrant Artist Mentoring Program: San Antonio.</span></li>
           <li><span class="cv-year">2017</span><span>Espectro Electromagnético Sound Artist Residency. Mexico City, Mexico.</span></li>
         </ol>
       </section>

@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=League+Gothic&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css" />
@@ -35,6 +35,20 @@
   </head>
 
   <body>
+    <!-- the site's name and the works' titles are printed through this:
+         their edges roughened by a fine grain, and a few specks where the ink
+         didn't take, like a block print (.site-name and .home .work-title in
+         site.css; every page with the name has its own copy) -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="ink" x="-2%" y="-10%" width="104%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="specks" />
+        <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.4" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
+    </svg>
+
     <!-- the reel, then the page: header, works and footer exactly a window
          tall. The header holds to the bottom of the reel until it arrives. -->
     <div class="home">
@@ -66,7 +80,7 @@
              show the works four at a time once there are more than fit one
              screen (js/works.js) -->
         <div class="section-title works-bar">
-          <button class="index-toggle" type="button" aria-expanded="false" aria-controls="index-panel" hidden>Index</button>
+          <button class="index-toggle" type="button" aria-expanded="false" aria-controls="index-panel" hidden><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 1h.01M4.5 1H13M1 5h.01M4.5 5H13M1 9h.01M4.5 9H13" /></svg>Index</button>
           <nav class="pages" aria-label="Pages of works">
             <span class="page-at" aria-live="polite">1 / 1</span>
             <button class="page-turn" type="button" data-turn="-1" aria-label="Previous page" disabled><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M17 6H1.5M6.5 1 1.5 6l5 5" /></svg></button>

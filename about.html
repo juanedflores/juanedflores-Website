@@ -49,6 +49,19 @@
   </head>
 
   <body class="about-page">
+    <!-- the site's name is printed through this: its edges roughened by a
+         fine grain, and a few specks where the ink didn't take, like a
+         block print (.site-name in site.css) -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="ink" x="-2%" y="-10%" width="104%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="specks" />
+        <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.4" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
+    </svg>
+
     <header class="site-header">
       <a class="site-name" href="index.html#works">Juan Eduardo Flores</a>
       <nav class="site-nav" aria-label="Site">

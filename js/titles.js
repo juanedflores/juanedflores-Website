@@ -1,8 +1,9 @@
-// Home page: a work's title too long for its line (on a phone, where each
-// title gets one) slides along to show the rest, there and back, resting at
+// Home page: a work's title too long for its line (each title gets one, at
+// every width) slides along to show the rest, there and back, resting at
 // each end. A title that fits stays still, and with reduced motion a long
-// one is just cut short, as before. Each title is watched for its size, so
-// this follows page turns, rotation and the fonts arriving.
+// one is just cut short, as before. Each title is watched for its size, and
+// measured again when the fonts arrive, so this follows page turns, rotation
+// and the type changing.
 
 (function () {
   var titles = document.querySelectorAll('.home .works .work-title');
@@ -40,4 +41,11 @@
   still.addEventListener('change', function () {
     Array.prototype.forEach.call(titles, fit);
   });
+  // and again when a font arrives: the words change width, but a box with a
+  // set line height doesn't change size, so the watch above wouldn't know
+  if (document.fonts) {
+    document.fonts.addEventListener('loadingdone', function () {
+      Array.prototype.forEach.call(titles, fit);
+    });
+  }
 })();
